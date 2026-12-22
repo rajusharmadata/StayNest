@@ -2,6 +2,9 @@ import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import User, { IUser } from "../models/User.model";
 
+// Google sign-in is optional: only register it when credentials are configured,
+// otherwise the rest of the API (email/password auth) still starts.
+if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
 passport.use(
   new GoogleStrategy(
     {
@@ -32,3 +35,9 @@ passport.use(
     }
   )
 );
+}
+
+passport.serializeUser((user: any, done) => done(null, user.id));
+passport.deserializeUser(async (id: string, done) => {
+  try { done(null, await User.findById(id)); } catch (e) { done(e as Error, undefined); }
+});

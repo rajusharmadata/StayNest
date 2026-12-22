@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayNest API</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1c2422; background: #fff; line-height: 1.55; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; color: #0f4c4c; }
+  h2 { font-size: 17px; margin: 32px 0 8px; }
+  p { margin: 0 0 12px; color: #3d4744; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 7px 8px 7px 0; border-bottom: 1px solid #e3e8e6; vertical-align: top; }
+  td:first-child { white-space: nowrap; font-weight: 600; width: 64px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #eef3f2; padding: 1px 5px; border-radius: 4px; }
+  a { color: #0f4c4c; }
+  .note { border-left: 3px solid #0f4c4c; padding: 8px 12px; background: #f4f8f7; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>StayNest API</h1>
+  <p>Backend for StayNest, a stay-booking learning project by Raju Sharma. This page is the API reference; the mobile app lives in the separate <code>Stynestapp</code> repository.</p>
+  <p class="note">Check the server is up: <a href="/api/health"><code>GET /api/health</code></a>. Data routes need MongoDB configured (<code>MONGODB_URL</code>); without it they will not return data.</p>
+
+  <h2>Auth</h2>
+  <table>
+    <tr><td>POST</td><td><code>/api/auth/register</code> — create an account</td></tr>
+    <tr><td>POST</td><td><code>/api/auth/login</code> — log in, returns tokens</td></tr>
+    <tr><td>POST</td><td><code>/api/auth/refresh</code> — refresh the access token</td></tr>
+    <tr><td>POST</td><td><code>/api/auth/logout</code> — log out (auth required)</td></tr>
+    <tr><td>GET</td><td><code>/api/auth/me</code> — current user (auth required)</td></tr>
+  </table>
+
+  <h2>Listings</h2>
+  <table>
+    <tr><td>GET</td><td><code>/api/listings</code> — all listings</td></tr>
+    <tr><td>GET</td><td><code>/api/listings/search</code> — search listings</td></tr>
+    <tr><td>GET</td><td><code>/api/listings/category/:category</code> — beach, mountain, city, luxury, trending</td></tr>
+    <tr><td>GET</td><td><code>/api/listings/:id</code> — one listing</td></tr>
+    <tr><td>POST</td><td><code>/api/listings</code> — create (auth required)</td></tr>
+    <tr><td>PUT</td><td><code>/api/listings/:id</code> — update (auth required)</td></tr>
+    <tr><td>DELETE</td><td><code>/api/listings/:id</code> — delete (auth required)</td></tr>
+  </table>
+
+  <h2>Bookings, reviews, users</h2>
+  <table>
+    <tr><td>POST</td><td><code>/api/bookings</code> — create a booking (auth required)</td></tr>
+    <tr><td>GET</td><td><code>/api/bookings/user/:userId</code> — a user's bookings</td></tr>
+    <tr><td>GET</td><td><code>/api/bookings/availability</code> — check dates</td></tr>
+    <tr><td>GET</td><td><code>/api/reviews/listing/:listingId</code> — reviews for a listing</td></tr>
+    <tr><td>POST</td><td><code>/api/reviews</code> — write a review (auth required)</td></tr>
+    <tr><td>GET</td><td><code>/api/users/profile/:id</code> — profile (auth required)</td></tr>
+    <tr><td>GET</td><td><code>/api/users/:id/favorites</code> — favourites (auth required)</td></tr>
+  </table>
+
+  <h2>Running it</h2>
+  <p><code>cd Server &amp;&amp; npm install &amp;&amp; npm run dev</code> — copy <code>Server/.env.example</code> to <code>Server/.env</code> first. Google sign-in only registers when <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> are set.</p>
+</main>
+</body>
+</html>

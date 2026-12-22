@@ -6,6 +6,7 @@ import session from "express-session";
 import helmet from "helmet";
 import morgan from "morgan";
 import passport from "passport";
+import path from "path";
 import connectDB from "./config/db";
 import "./config/passport";
 import { errorHandler } from "./middlewares/errorHanlder";
@@ -60,6 +61,9 @@ app.use(
 // Passport middleware
 app.use(passport.initialize());
 app.use(passport.session());
+
+// Landing page with API docs (Server/public/index.html)
+app.use(express.static(path.join(__dirname, "../public")));
 
 // Routes
 app.use("/api/auth", authRoutes);

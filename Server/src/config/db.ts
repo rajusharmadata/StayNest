@@ -7,8 +7,8 @@ const connectDB = async () => {
         console.log("MongoDB connected successfully");
     }   
     catch (error) {
-        console.error("MongoDB connection failed:", error);
-        process.exit(1);
+        // Keep serving / and /api/health; data routes need MongoDB configured.
+        console.error("MongoDB connection failed:", error instanceof Error ? error.message : error);
     }
 };
 export default connectDB;

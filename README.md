@@ -23,7 +23,18 @@ npm install
 npm run dev
 ```
 
-> Configure environment variables (database URL, JWT/session secrets, Google OAuth credentials) in `Server/.env`.
+> Copy `Server/.env.example` to `Server/.env` and fill it in. The server starts
+> without MongoDB/Google credentials (landing page + `/api/health` work), but
+> data routes need `MONGODB_URL`, auth needs `JWT_SECRET`/`JWT_REFRESH_SECRET`,
+> and Google sign-in only registers when its credentials are set.
+
+The root URL `/` serves a small API reference page (`Server/public/index.html`).
+The mobile client is the separate `Stynestapp` repo.
+
+## Deploy
+Render via `render.yaml` (Docker, `Server/Dockerfile`, health check `/api/health`).
+Env to supply: `MONGODB_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `SESSION_SECRET`,
+`FRONTEND_URL`, and optionally `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL`.
 
 ## 👤 Author
 
