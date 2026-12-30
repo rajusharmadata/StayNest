@@ -31,7 +31,10 @@ app.use(compression());
 // CORS configuration
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:8081",
+    origin: (process.env.FRONTEND_URL ||
+      "https://stynestapp-raju.vercel.app,http://localhost:8081")
+      .split(",")
+      .map((o) => o.trim()),
     credentials: true,
   })
 );
